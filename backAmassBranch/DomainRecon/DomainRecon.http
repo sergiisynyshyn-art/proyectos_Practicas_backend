@@ -1,0 +1,40 @@
+﻿### DomainRecon API Testing
+
+@baseUrl = http://localhost:5230
+@apiKey = YOUR_SECURITY_TRAILS_API_KEY
+
+### Health Check
+GET {{baseUrl}}/api/recon/health
+
+### Full Reconnaissance (IP -> Domains -> Subdomains)
+GET {{baseUrl}}/api/recon/full?ipAddress=1.1.1.1&includeSubdomains=true
+
+### Reverse IP Lookup Only (IP -> Domains)
+GET {{baseUrl}}/api/recon/reverse-ip?ipAddress=1.1.1.1
+
+### Subdomain Enumeration (Domain -> Subdomains)
+GET {{baseUrl}}/api/recon/enum-subdomains?domain=google.com
+
+### Full Reconnaissance POST (Advanced)
+POST {{baseUrl}}/api/recon/full
+Content-Type: application/json
+
+{
+  "ipAddress": "8.8.8.8",
+  "includeSubdomains": true,
+  "timeoutSeconds": 30
+}
+
+### Test with different IPs
+# Cloudflare DNS
+GET {{baseUrl}}/api/recon/full?ipAddress=1.1.1.1
+
+# Google DNS
+GET {{baseUrl}}/api/recon/full?ipAddress=8.8.8.8
+
+# Example domain
+GET {{baseUrl}}/api/recon/enum-subdomains?domain=example.com
+
+# Different IP
+GET {{baseUrl}}/api/recon/reverse-ip?ipAddress=2.2.2.2
+

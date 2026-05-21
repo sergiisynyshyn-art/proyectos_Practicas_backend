@@ -1,0 +1,11 @@
+C:\Users\jorge.morgado\Desktop\back\ViewModel\bin\Debug\net10.0\ViewModel.deps.json
+C:\Users\jorge.morgado\Desktop\back\ViewModel\bin\Debug\net10.0\ViewModel.dll
+C:\Users\jorge.morgado\Desktop\back\ViewModel\bin\Debug\net10.0\ViewModel.pdb
+C:\Users\jorge.morgado\Desktop\back\ViewModel\obj\Debug\net10.0\ViewModel.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jorge.morgado\Desktop\back\ViewModel\obj\Debug\net10.0\ViewModel.AssemblyInfoInputs.cache
+C:\Users\jorge.morgado\Desktop\back\ViewModel\obj\Debug\net10.0\ViewModel.AssemblyInfo.cs
+C:\Users\jorge.morgado\Desktop\back\ViewModel\obj\Debug\net10.0\ViewModel.csproj.CoreCompileInputs.cache
+C:\Users\jorge.morgado\Desktop\back\ViewModel\obj\Debug\net10.0\ViewModel.dll
+C:\Users\jorge.morgado\Desktop\back\ViewModel\obj\Debug\net10.0\refint\ViewModel.dll
+C:\Users\jorge.morgado\Desktop\back\ViewModel\obj\Debug\net10.0\ViewModel.pdb
+C:\Users\jorge.morgado\Desktop\back\ViewModel\obj\Debug\net10.0\ref\ViewModel.dll

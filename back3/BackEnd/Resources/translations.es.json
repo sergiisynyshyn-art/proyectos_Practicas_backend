@@ -1,0 +1,13 @@
+﻿{
+  "greeting": "Hola",
+  "welcome": "Bienvenido",
+  "logout": "Cerrar sesión",
+  "login": "Iniciar sesión",
+  "register": "Registrarse",
+  "email": "Correo electrónico",
+  "password": "Contraseña",
+  "language": "Idioma",
+  "spanish": "Español",
+  "english": "Inglés"
+}
+

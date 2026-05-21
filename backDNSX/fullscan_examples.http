@@ -1,0 +1,184 @@
+﻿@baseUrl = http://localhost:5120
+@nmapUrl = http://localhost:5165
+@httpxUrl = http://localhost:5223
+
+### ─── ESCANEO COMPLETO (Nmap + HttpX → OpenVas) ───
+
+### Full Scan con todos los parámetros
+POST {{baseUrl}}/api/fullscan/start
+Content-Type: application/json
+
+{
+  "target": "192.168.1.0/24",
+  "nmapScanType": "normal",
+  "ports": "1-1000",
+  "detectOS": false,
+  "detectServices": true,
+  "runHttpx": true,
+  "runNmap": true
+}
+
+###
+
+### Full Scan simple
+POST {{baseUrl}}/api/fullscan/start
+Content-Type: application/json
+
+{
+  "target": "scanme.nmap.org"
+}
+
+###
+
+### Full Scan agresivo con detección de SO
+POST {{baseUrl}}/api/fullscan/start
+Content-Type: application/json
+
+{
+  "target": "example.com",
+  "nmapScanType": "aggressive",
+  "detectOS": true,
+  "detectServices": true
+}
+
+###
+
+### ─── SOLO RECONOCIMIENTO (Sin OpenVas) ───
+
+### Recon solo Nmap + HttpX
+POST {{baseUrl}}/api/fullscan/recon-only
+Content-Type: application/json
+
+{
+  "target": "192.168.1.0/24",
+  "nmapScanType": "normal"
+}
+
+###
+
+### Recon de dominio
+POST {{baseUrl}}/api/fullscan/recon-only
+Content-Type: application/json
+
+{
+  "target": "example.com"
+}
+
+###
+
+### ─── SOLO NMAP → OpenVas ───
+
+### Nmap discovery + OpenVas scan
+POST {{baseUrl}}/api/fullscan/nmap-to-openvas
+Content-Type: application/json
+
+{
+  "target": "192.168.1.0/24",
+  "nmapScanType": "light",
+  "runHttpx": false
+}
+
+###
+
+### Nmap con puertos específicos
+POST {{baseUrl}}/api/fullscan/nmap-to-openvas
+Content-Type: application/json
+
+{
+  "target": "192.168.1.1",
+  "nmapScanType": "normal",
+  "ports": "22,80,443,3306,5432"
+}
+
+###
+
+### ─── SOLO HTTPX → OpenVas ───
+
+### HttpX web discovery
+POST {{baseUrl}}/api/fullscan/httpx-to-openvas
+Content-Type: application/json
+
+{
+  "target": "example.com"
+}
+
+###
+
+### HttpX con tecnologías
+POST {{baseUrl}}/api/fullscan/httpx-to-openvas
+Content-Type: application/json
+
+{
+  "target": "192.168.1.1"
+}
+
+###
+
+### ─── CONSULTAR ESTADO ───
+
+### Status del escaneo
+GET {{baseUrl}}/api/fullscan/status/scan-id-aqui
+
+###
+
+### ─── ENDPOINTS LEGACY (OpenVas original) ───
+
+### Start scan con DiscoveryResult manual
+POST {{baseUrl}}/api/scanner/start
+Content-Type: application/json
+
+[
+  {
+    "host": "192.168.1.1",
+    "ip": "192.168.1.1",
+    "openPorts": [80, 443],
+    "url": "http://192.168.1.1",
+    "title": "Router Web Interface",
+    "webserver": "nginx",
+    "statusCode": 200,
+    "technologies": ["nginx", "OpenWrt"]
+  }
+]
+
+###
+
+### ─── NMAP API (Para testing individual) ───
+
+### Nmap scan
+POST {{nmapUrl}}/api/nmap/scan
+Content-Type: application/json
+
+{
+  "target": "scanme.nmap.org",
+  "scanType": "normal",
+  "detectServices": true
+}
+
+###
+
+### Nmap discover
+POST {{nmapUrl}}/api/nmap/discover?target=192.168.1.0/24
+Accept: application/json
+
+###
+
+### Nmap port scan
+POST {{nmapUrl}}/api/nmap/scan-ports?target=scanme.nmap.org&ports=22,80,443
+Accept: application/json
+
+###
+
+### ─── HTTPX API (Para testing individual) ───
+
+### HttpX scan
+GET {{httpxUrl}}/api/httpx/scan?target=example.com
+Accept: application/json
+
+###
+
+### HttpX localhost
+GET {{httpxUrl}}/api/httpx/scan?target=http://localhost:5120
+Accept: application/json
+
+###
+

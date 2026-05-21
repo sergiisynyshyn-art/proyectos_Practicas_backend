@@ -1,0 +1,138 @@
+﻿version: '3.8'
+
+services:
+  # Nmap Scanner API
+  nmap:
+    build:
+      context: ./Nmap
+      dockerfile: Dockerfile
+    container_name: nmap_scanner
+    ports:
+      - "5165:5165"
+    volumes:
+      - ./Nmap/app:/app
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+    networks:
+      - scanning_network
+    restart: unless-stopped
+    healthcheck:
+      disable: true
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+
+  # Subfinder API
+  subfinder:
+    build:
+      context: ./subfinder
+      dockerfile: Dockerfile
+    container_name: subfinder_scanner
+    ports:
+      - "5300:5300"
+    volumes:
+      - ./subfinder/app:/app
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+    networks:
+      - scanning_network
+    restart: unless-stopped
+    healthcheck:
+      disable: true
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+
+  # HttpX API
+  httpx:
+    build:
+      context: ./HttpXApi
+      dockerfile: Dockerfile
+    container_name: httpx_scanner
+    ports:
+      - "5223:5223"
+    volumes:
+      - ./HttpXApi/app:/app
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+    networks:
+      - scanning_network
+    restart: unless-stopped
+    healthcheck:
+      disable: true
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+
+  # OpenVAS Scanner (GVM)
+  openvas-scanner:
+    image: immauss/openvas:latest
+    container_name: openvas_gvm
+    restart: unless-stopped
+    healthcheck:
+      disable: true
+    volumes:
+      - ./openvas-scanner/data:/data
+    environment:
+      - PASSWORD=admin
+      - PUBLIC_HOSTNAME=openvas-scanner
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 8G
+    networks:
+      - scanning_network
+
+  # OpenVas Orchestrator API
+  openvas:
+    build:
+      context: ./OpenVas
+      dockerfile: Dockerfile
+    container_name: openvas_orchestrator
+    ports:
+      - "5120:5120"
+    volumes:
+      - ./OpenVas/app:/app
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ServiceUrls__Nmap: http://nmap:5165
+      ServiceUrls__Httpx: http://httpx:5223
+      ServiceUrls__Subfinder: http://subfinder:5300
+      OpenVas__Url: https://openvas-scanner:9390
+      OpenVas__Username: admin
+      OpenVas__Password: admin
+      OpenVas__IgnoreSslCertificate: "true"
+      OpenVas__ConnectionRetryCount: "120"
+      OpenVas__ConnectionRetryDelayMs: "15000"
+    depends_on:
+      - nmap
+      - httpx
+      - subfinder
+      - openvas-scanner
+    networks:
+      - scanning_network
+    restart: unless-stopped
+    healthcheck:
+      disable: true
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 8G
+      
+networks:
+  scanning_network:
+    driver: bridge

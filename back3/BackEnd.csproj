@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MailKit" Version="4.15.1" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.3" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.3" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.3" />
+        <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+        <PackageReference Include="Scalar.AspNetCore" Version="2.0.36" />
+        <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.0.1" />
+        <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.0.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.3" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Include="..\.dockerignore">
+        <Link>.dockerignore</Link>
+      </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="BackEnd\bin\Debug\net10.0\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config" />
+      <_ContentIncludedByDefault Remove="BackEnd\appsettings.Development.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\appsettings.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\bin\Debug\net10.0\appsettings.Development.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\bin\Debug\net10.0\appsettings.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\bin\Debug\net10.0\BackEnd.deps.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\bin\Debug\net10.0\BackEnd.runtimeconfig.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\bin\Debug\net10.0\BackEnd.staticwebassets.endpoints.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\obj\BackEnd.csproj.nuget.dgspec.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\obj\Debug\net10.0\rjsmrazor.dswa.cache.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\obj\Debug\net10.0\rpswa.dswa.cache.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\obj\Debug\net10.0\staticwebassets.build.endpoints.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\obj\Debug\net10.0\staticwebassets.build.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\obj\project.assets.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\obj\project.packagespec.json" />
+      <_ContentIncludedByDefault Remove="BackEnd\Properties\launchSettings.json" />
+    </ItemGroup>
+
+</Project>

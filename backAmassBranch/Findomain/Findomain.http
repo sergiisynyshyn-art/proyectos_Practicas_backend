@@ -1,0 +1,14 @@
+@host = localhost:5223
+@baseUrl = http://{{host}}/api/findomain
+
+### 1. Escanear un dominio (ejemplo.com)
+GET {{baseUrl}}/scan?domain=ejemplo.com
+
+### 2. Escanear un dominio con timeout personalizado
+GET {{baseUrl}}/scan?domain=google.com&timeout=120
+
+### 3. Escanear sin parámetro (error esperado)
+GET {{baseUrl}}/scan
+
+### 4. Escanear con dominio inválido
+GET {{baseUrl}}/scan?domain=invalid..domain

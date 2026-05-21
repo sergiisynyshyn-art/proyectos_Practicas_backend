@@ -1,0 +1,6 @@
+@Amas_HostAddress = http://localhost:5081
+
+GET {{Amas_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

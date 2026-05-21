@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "4dbYwcF2fyQ=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\serhii.synyshyn\\RiderProjects\\back3\\Nmap\\Nmap.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\serhii.synyshyn\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.3\\microsoft.aspnetcore.openapi.10.0.3.nupkg.sha512",
+    "C:\\Users\\serhii.synyshyn\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512",
+    "C:\\Users\\serhii.synyshyn\\.nuget\\packages\\scalar.aspnetcore\\1.2.56\\scalar.aspnetcore.1.2.56.nupkg.sha512"
+  ],
+  "logs": []
+}

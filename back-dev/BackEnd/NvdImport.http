@@ -1,0 +1,19 @@
+﻿@baseUrl = http://localhost:5000
+
+### Estado de importacion
+GET {{baseUrl}}/api/nvd-import/status
+
+### Lanzar importacion completa (background)
+###POST {{baseUrl}}/api/nvd-import/full
+
+### Lanzar importacion solo CVE (background) usando NVD API
+POST {{baseUrl}}/api/nvd-import/cves
+
+### Lanzar importacion solo CVE (background) desde archivo local
+POST {{baseUrl}}/api/nvd-import/cves?source=C:\\Users\\jorge.morgado\\Downloads\\cve.json
+
+### Lanzar importacion solo CVE (background) desde URL
+###POST {{baseUrl}}/api/nvd-import/cves?source=https://example.com/cve.json
+
+### Importar desde archivo de mapeo CPE->CVEs
+###POST {{baseUrl}}/api/nvd-import/mapping-file?filePath=C:\\Users\\jorge.morgado\\Desktop\\back\\BackEnd\\Data\\nvd_cpe_cves.json

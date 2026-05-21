@@ -1,0 +1,40 @@
+﻿### 🧪 Health Check
+GET http://localhost:5000/api/recon/health
+
+### 📍 Enumerar Subdominios de Google
+GET http://localhost:5000/api/recon/enum-subdomains?domain=google.com
+
+### 📍 Enumerar Subdominios de Microsoft
+GET http://localhost:5000/api/recon/enum-subdomains?domain=microsoft.com
+
+### 📍 Enumerar Subdominios de Apple
+GET http://localhost:5000/api/recon/enum-subdomains?domain=apple.com
+
+### 📍 Enumerar Subdominios de Facebook
+GET http://localhost:5000/api/recon/enum-subdomains?domain=facebook.com
+
+### 🔄 Reverse IP Lookup
+GET http://localhost:5000/api/recon/reverse-ip?ipAddress=8.8.8.8
+
+### 🔄 Full Reconnaissance (GET)
+GET http://localhost:5000/api/recon/full?ipAddress=8.8.8.8&includeSubdomains=true
+
+### 🔄 Full Reconnaissance (POST)
+POST http://localhost:5000/api/recon/full
+Content-Type: application/json
+
+{
+  "ipAddress": "8.8.8.8",
+  "includeSubdomains": true,
+  "timeoutSeconds": 60
+}
+
+### 🔍 Buscar Subdominios de GitHub
+GET http://localhost:5000/api/recon/enum-subdomains?domain=github.com
+
+### 🔍 Buscar Subdominios de AWS
+GET http://localhost:5000/api/recon/enum-subdomains?domain=aws.amazon.com
+
+### 🔍 Buscar Subdominios de Netflix
+GET http://localhost:5000/api/recon/enum-subdomains?domain=netflix.com
+

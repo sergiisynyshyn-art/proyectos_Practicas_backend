@@ -1,0 +1,13 @@
+﻿bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.swp
+*.swo
+*~
+.DS_Store
+.idea/
+*.log
+

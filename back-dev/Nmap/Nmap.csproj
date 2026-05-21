@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3"/>
+        <PackageReference Include="Scalar.AspNetCore" Version="1.2.56"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../ViewModel/ViewModel.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="publish\linux-x64\appsettings.Development.json" />
+      <_ContentIncludedByDefault Remove="publish\linux-x64\appsettings.json" />
+      <_ContentIncludedByDefault Remove="publish\linux-x64\Nmap.deps.json" />
+      <_ContentIncludedByDefault Remove="publish\linux-x64\Nmap.runtimeconfig.json" />
+      <_ContentIncludedByDefault Remove="publish\linux-x64\Nmap.staticwebassets.endpoints.json" />
+    </ItemGroup>
+
+</Project>

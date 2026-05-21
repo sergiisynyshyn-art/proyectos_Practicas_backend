@@ -1,0 +1,6 @@
+@SecurityTrailsService_HostAddress = http://localhost:5228
+
+GET {{SecurityTrailsService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

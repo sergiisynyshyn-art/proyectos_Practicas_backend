@@ -1,0 +1,6 @@
+﻿<Project>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DomainRecon.Tests" />
+  </ItemGroup>
+</Project>
+

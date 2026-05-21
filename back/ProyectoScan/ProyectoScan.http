@@ -1,0 +1,6 @@
+@ProyectoScan_HostAddress = http://localhost:5116
+
+GET {{ProyectoScan_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

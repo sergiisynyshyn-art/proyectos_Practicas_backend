@@ -1,0 +1,119 @@
+﻿version: '3.8'
+
+services:
+  # Base de datos PostgreSQL para BackEnd
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres_scanning
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: scanning_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - scanning_network
+
+  # API BackEnd
+  backend:
+    build:
+      context: .
+      dockerfile: BackEnd/Dockerfile
+    container_name: backend_api
+    ports:
+      - "5000:5000"
+      - "7088:7088"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5000
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=scanning_db;Username=admin;Password=admin123"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - scanning_network
+    restart: unless-stopped
+
+  # Nmap Scanner API
+  nmap:
+    build:
+      context: .
+      dockerfile: Nmap/Dockerfile
+    container_name: nmap_scanner
+    ports:
+      - "5165:5165"
+      - "7077:7077"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5165
+    networks:
+      - scanning_network
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+
+  # HttpX API
+  httpx:
+    build:
+      context: .
+      dockerfile: HttpXApi/Dockerfile
+    container_name: httpx_scanner
+    ports:
+      - "5223:5223"
+      - "7010:7010"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5223
+    networks:
+      - scanning_network
+    restart: unless-stopped
+
+  # OpenVas Orchestrator API
+  openvas:
+    build:
+      context: .
+      dockerfile: OpenVas/Dockerfile
+    container_name: openvas_orchestrator
+    ports:
+      - "5120:5120"
+      - "7100:7100"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5120
+      ServiceUrls__Nmap: http://nmap:5165
+      ServiceUrls__Httpx: http://httpx:5223
+      OpenVas__Url: http://openvas-backend:9392
+    depends_on:
+      - nmap
+      - httpx
+    networks:
+      - scanning_network
+    restart: unless-stopped
+
+  # OpenVas Backend (OSP - si está disponible localmente)
+  # Nota: Descomentar si tienes OpenVas instalado localmente
+  # openvas-backend:
+  #   image: greenbone/openvas:latest
+  #   container_name: openvas_backend
+  #   ports:
+  #     - "9392:9392"
+  #   environment:
+  #     OPENVAS_PORT: 9392
+  #   networks:
+  #     - scanning_network
+  #   restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  scanning_network:
+    driver: bridge

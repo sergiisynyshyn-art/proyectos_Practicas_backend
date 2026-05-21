@@ -1,0 +1,112 @@
+@BackEnd_HostAddress = http://localhost:5000
+@StripeDevSecret = cambia-este-secreto-local
+@DevUserId = 8781b456-a686-4637-87e6-0941aae5faef
+@DevUserEmail = roadtoello2@gmail.com
+
+###
+
+# Webhook Stripe en desarrollo: invoice.paid
+POST {{BackEnd_HostAddress}}/api/billing/webhook
+Content-Type: application/json
+X-Stripe-Dev-Secret: {{StripeDevSecret}}
+
+{
+  "id": "evt_test_invoice_paid",
+  "object": "event",
+  "type": "invoice.paid",
+  "data": {
+    "object": {
+      "id": "in_test_001",
+      "object": "invoice",
+      "customer": "cus_test_123",
+      "subscription": "sub_test_123",
+      "customer_email": "{{DevUserEmail}}",
+      "metadata": {
+        "user_id": "{{DevUserId}}"
+      }
+    }
+  }
+}
+
+###
+
+# Webhook Stripe en desarrollo: invoice.payment_failed
+POST {{BackEnd_HostAddress}}/api/billing/webhook
+Content-Type: application/json
+X-Stripe-Dev-Secret: {{StripeDevSecret}}
+
+{
+  "id": "evt_test_invoice_payment_failed",
+  "object": "event",
+  "type": "invoice.payment_failed",
+  "data": {
+    "object": {
+      "id": "in_test_002",
+      "object": "invoice",
+      "customer": "cus_test_123",
+      "subscription": "sub_test_123",
+      "customer_email": "{{DevUserEmail}}",
+      "metadata": {
+        "user_id": "{{DevUserId}}"
+      }
+    }
+  }
+}
+
+###
+
+# Webhook Stripe en desarrollo: customer.subscription.updated
+POST {{BackEnd_HostAddress}}/api/billing/webhook
+Content-Type: application/json
+X-Stripe-Dev-Secret: {{StripeDevSecret}}
+
+{
+  "id": "evt_test_subscription_updated",
+  "object": "event",
+  "type": "customer.subscription.updated",
+  "data": {
+    "object": {
+      "id": "sub_test_123",
+      "object": "subscription",
+      "customer": "cus_test_123",
+      "status": "active",
+      "metadata": {
+        "user_id": "{{DevUserId}}"
+      },
+      "items": {
+        "object": "list",
+        "data": []
+      }
+    }
+  }
+}
+
+###
+
+# Webhook Stripe en desarrollo: customer.subscription.deleted
+POST {{BackEnd_HostAddress}}/api/billing/webhook
+Content-Type: application/json
+X-Stripe-Dev-Secret: {{StripeDevSecret}}
+
+{
+  "id": "evt_test_subscription_deleted",
+  "object": "event",
+  "type": "customer.subscription.deleted",
+  "data": {
+    "object": {
+      "id": "sub_test_123",
+      "object": "subscription",
+      "customer": "cus_test_123",
+      "status": "canceled",
+      "metadata": {
+        "user_id": "{{DevUserId}}"
+      },
+      "items": {
+        "object": "list",
+        "data": []
+      }
+    }
+  }
+}
+
+###
